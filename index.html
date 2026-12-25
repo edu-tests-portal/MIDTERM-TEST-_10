@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>MIDTERM TEST_10</title>
+<style>
+:root {
+  --bg:#eef6e3; --bg2:#e4f0d5; --surface:#ffffff; --surface2:#f7fbf1;
+  --ink:#2f2a21; --ink-soft:#6d6454; --ink-faint:#9a9285;
+  --line:#d5e3c2; --line-strong:#b9cfa0;
+  --accent:#43892f; --accent-dark:#356d25; --accent-soft:#e2f0d2;
+  --warn:#9d5a16; --warn-soft:#fdf1dd; --danger:#a83232; --danger-soft:#fbeaea;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea {
+  font-family: inherit;
+  font-size: 16px !important;
+  color: var(--ink);
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media print {
+  body { display: none !important; }
+}
+body.testing.blurred #app > *,
+body.testing.blurred .veil {
+  filter: blur(18px);
+  transition: none !important;
+}
+#wm-layer {
+  position: fixed; inset: 0; z-index: 60;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+#privacy-veil {
+  display: none;
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(47, 42, 33, 0.72);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+#privacy-veil.show { display: flex; }
+.veil-card {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  max-width: 440px; width: 100%;
+  padding: 26px 24px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+.veil-card h2 { margin: 0 0 8px; font-size: 21px; color: var(--ink); }
+.veil-card p { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px 16px 104px;
+  position: relative;
+  z-index: 1;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(47,42,33,.04);
+  margin-bottom: 16px;
+}
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  position: sticky; top: 8px; z-index: 50;
+  box-shadow: 0 2px 8px rgba(47,42,33,.06);
+}
+.topbar-left { font-weight: 700; font-size: 14px; color: var(--ink); }
+.topbar-mid { font-size: 13px; color: var(--ink-soft); }
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700; font-size: 15px;
+  padding: 4px 10px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent-dark);
+}
+.timer.warn { background: var(--warn-soft); color: var(--warn); }
+.timer.danger { background: var(--danger-soft); color: var(--danger); }
+
+.badge {
+  display: inline-block;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-dark);
+  margin-bottom: 10px;
+}
+.badge.manual { background: var(--warn-soft); color: var(--warn); }
+h1 { margin: 0 0 6px; font-size: 26px; color: var(--ink); }
+h2 { margin: 0 0 8px; font-size: 20px; color: var(--ink); }
+h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 16px; }
+.instr {
+  background: var(--surface2);
+  border-left: 4px solid var(--accent);
+  padding: 11px 14px;
+  border-radius: 6px;
+  font-size: 14.5px;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fff;
+}
+.field input:focus, .inl:focus, .ta:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(67,137,47,.16);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  background: var(--accent); color: #fff;
+  transition: background .15s;
+}
+.btn:hover:not(:disabled) { background: var(--accent-dark); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.sec {
+  background: var(--bg2); color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn.sec:hover:not(:disabled) { background: var(--line); }
+.btn.warn { background: var(--warn); color: #fff; }
+.btn.danger { background: var(--danger); color: #fff; }
+
+.rules { margin: 12px 0 18px; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
+.rules li { margin-bottom: 5px; }
+
+/* Focus Mode */
+.focus-scope .q {
+  transition: filter .15s, opacity .15s;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.focus-scope .q:not(.q-active) {
+  filter: blur(4.5px);
+  opacity: .72;
+}
+.focus-scope .q:not(.q-active) .opts {
+  pointer-events: none;
+}
+.focus-scope .q.q-active {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(67,137,47,.10);
+}
+
+.q {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+.q-stem { font-weight: 600; margin-bottom: 8px; font-size: 15px; }
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface2);
+  cursor: pointer;
+  font-size: 14.5px;
+}
+.opt.sel {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.opt input { margin-top: 3px; accent-color: var(--accent); }
+
+/* Audio player */
+.audio-box {
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+}
+.audio-meta { flex: 1; min-width: 180px; }
+.audio-status { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+.audio-bar {
+  width: 100%; height: 8px; border-radius: 99px;
+  background: var(--line); overflow: hidden; margin-top: 6px;
+}
+.audio-fill { height: 100%; width: 0%; background: var(--accent); transition: width .2s linear; }
+
+/* Inline gaps & Word Formation */
+.inl {
+  display: inline-block;
+  min-width: 135px; max-width: 240px;
+  padding: 5px 8px;
+  margin: 2px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 16px !important;
+  font-weight: 600;
+}
+.inl.wide { min-width: 210px; max-width: 340px; }
+.cue {
+  display: inline-block;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-left: 6px;
+}
+.passage {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.passage p { margin: 0 0 10px; }
+.passage p:last-child { margin-bottom: 0; }
+.gap-btn {
+  display: inline-block;
+  min-width: 48px;
+  padding: 2px 8px;
+  margin: 0 3px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.gap-btn.filled {
+  border-style: solid;
+  background: var(--accent-soft);
+}
+.bank-box {
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.bank-item {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  display: flex; gap: 8px;
+}
+.bank-item:last-child { border-bottom: 0; }
+.bank-item.used { opacity: .45; text-decoration: line-through; }
+.chip-id {
+  font-weight: 700; color: var(--accent-dark);
+  min-width: 24px;
+}
+
+/* Writing */
+.email-card {
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin-bottom: 14px;
+}
+.email-hdr {
+  font-size: 13px; color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px; margin-bottom: 10px;
+}
+.ta {
+  width: 100%;
+  min-height: 240px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px !important;
+  line-height: 1.55;
+  resize: vertical;
+}
+.wc-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  margin-top: 8px; font-size: 13.5px; color: var(--ink-soft);
+}
+.wc-pill {
+  padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  background: var(--bg2); color: var(--ink);
+}
+.wc-pill.ok { background: var(--accent-soft); color: var(--accent-dark); }
+.wc-pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+/* Fixed bottom navigation */
+.footbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex; justify-content: center;
+}
+.footbar-in {
+  max-width: 880px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.prog-text { font-size: 13px; color: var(--ink-soft); }
+
+/* Modals */
+.veil {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(47, 42, 33, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 560px; width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+.modal h3 { margin: 0 0 8px; font-size: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pick-opt {
+  display: block; width: 100%; text-align: left;
+  padding: 9px 11px; margin-bottom: 6px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface2); cursor: pointer;
+  font-size: 14px; color: var(--ink);
+}
+.pick-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pick-opt.sel { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+.err-msg {
+  background: var(--danger-soft); color: var(--danger);
+  border: 1px solid #e6b8b8; border-radius: 8px;
+  padding: 9px 12px; font-size: 14px; margin-bottom: 12px;
+}
+</style>
+</head>
+<body class="notranslate">
+<div id="wm-layer"></div>
+<div id="privacy-veil">
+  <div class="veil-card">
+    <h2>Test paused</h2>
+    <p>Please keep this window open and active during the test. All activity is logged.</p>
+    <button type="button" class="btn" id="veil-resume">Continue test</button>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<iframe name="gfsink" id="gfsink" style="display:none"></iframe>
+<iframe name="gfsink_start" id="gfsink_start" style="display:none"></iframe>
+
+<script>
+(function(){
+"use strict";
+
+var CONFIG = {
+  TITLE: "MIDTERM TEST_10",
+  TEST_LABEL: "MIDTERM TEST_10",
+  SUB: "7 tasks · 85 minutes · 60 points",
+  FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLScVvHVdXLgSjEUbBhGFDZ1OPxPCgaC96tRHp226aH7aUVEBbA/formResponse",
+  ENTRY: {
+    firstName: "entry.1652098879",
+    surname: "entry.604950775",
+    group: "entry.828092963",
+    testScore: "entry.42042681",
+    testErrors: "entry.102021241",
+    integrity: "entry.247102263",
+    writing37: "entry.579875913"
+  },
+  ASSET_VERSION: "1.0",
+  MINUTES: 85,
+  AUDIO_PLAYS: 2,
+  JITTER_MIN_MS: 1000,
+  JITTER_MAX_MS: 15000,
+  AWAY_MAX: 40,
+  EVENT_MAX: 40,
+  TIMELINE_MAX: 80,
+  INT_LIMIT: 12000,
+  AWAY_MIN_MS: 2000,
+  STORE_PROG: "ut_midterm_test_10_zk25_prog",
+  STORE_DONE: "ut_midterm_test_10_zk25_done",
+  STORE_ATT:  "ut_midterm_test_10_zk25_att"
+};
+
+var DATA = [
+  {
+    ex: 1,
+    title: "Task 1 · Listening",
+    badge: "7 points · 2 plays max",
+    type: "mcq",
+    audio: true,
+    shuffleItems: false,
+    focusMode: true,
+    instr: "You will hear an interview. For questions 1–7, choose the best answer (A, B, or C). You will listen to the interview twice.",
+    items: [
+      { n: 1, q: "What reason does the speaker give for being sent to the boarding school?", opts: [
+        { id: "o1", t: "To improve his academic skills." },
+        { id: "o2", t: "His family went to the same school." },
+        { id: "o3", t: "His parents wanted him to study in an expensive school." }
+      ]},
+      { n: 2, q: "What did the speaker hate the most at school?", opts: [
+        { id: "o1", t: "Teachers" },
+        { id: "o2", t: "School canteen" },
+        { id: "o3", t: "Always being around others" }
+      ]},
+      { n: 3, q: "What happened to the speaker when he got a cough?", opts: [
+        { id: "o1", t: "He was treated at the school clinic and recovered quickly." },
+        { id: "o2", t: "His condition got worse, leading to hospitalization." },
+        { id: "o3", t: "He ignored it and continued with his activities." }
+      ]},
+      { n: 4, q: "What was the speaker’s experience during his treatment?", opts: [
+        { id: "o1", t: "He was too scared to die." },
+        { id: "o2", t: "The nurses took good care of him." },
+        { id: "o3", t: "He enjoyed being alone." }
+      ]},
+      { n: 5, q: "How did the speaker’s routine change when he returned to school after his illness?", opts: [
+        { id: "o1", t: "He had to study more." },
+        { id: "o2", t: "He had a more relaxed schedule." },
+        { id: "o3", t: "He was completely isolated from other boys." }
+      ]},
+      { n: 6, q: "What did the headmaster expect the speaker to do?", opts: [
+        { id: "o1", t: "Be happy about leaving school" },
+        { id: "o2", t: "Feel worried" },
+        { id: "o3", t: "Value the time spent at school" }
+      ]},
+      { n: 7, q: "What does the speaker feel now about his boarding school experience?", opts: [
+        { id: "o1", t: "He still believes that it was really bad." },
+        { id: "o2", t: "He misses school lessons." },
+        { id: "o3", t: "He doesn’t care about it." }
+      ]}
+    ]
+  },
+  {
+    ex: 2,
+    title: "Task 2 · Reading",
+    badge: "7 points",
+    type: "chips",
+    shuffleBox: true,
+    focusMode: false,
+    instr: "Read the text and choose from phrases A–H the one which fits each gap (1–7). There is one EXTRA phrase which you do not need to use.",
+    heading: "When mothers work",
+    paras: [
+      "Children, especially daughters, whose mothers are employed, tend to perform very well at school and often achieve high grades. When mothers work outside the home, their daughters usually benefit academically and are likely to form close, supportive relationships with their fathers, {{1}}.",
+      "Sons also gain advantages when their mothers are working, showing better social skills and the ability to adapt well in different situations. These boys often do better at school and {{2}}.",
+      "However, there are some differences depending on family background. For example, in families with lower incomes, sons might not look up to their fathers as much if their mother works. This could be because they see their fathers as less successful, {{3}}.",
+      "Adolescents—teenagers—generally benefit from seeing their mothers go to work {{4}} outside the home usually feel more satisfied and happier than those who stay at home. These mothers tend to encourage their sons and daughters to become independent. Sons of these working mothers often show better interpersonal skills at school. Daughters tend to be more outgoing, motivated, and capable of {{5}}. They are also more likely to see themselves as independent and able to succeed outside traditional gender roles. As a result, children from these families are less likely to believe in stereotypes about what men and women can or should do, {{6}}.",
+      "Society in general is also changing its view on the roles of fathers. More companies are starting to allow fathers to take time off when a new child is born through paternity leave policies. Unfortunately, not many fathers take this opportunity. Indeed, many families simply {{7}}. To address this, governments have created laws to guarantee fathers the right to take leave and return to their jobs without fear of losing them. These changes reflect a growing recognition of the importance of both parents being involved in raising children."
+    ],
+    gaps: ["1","2","3","4","5","6","7"],
+    box: [
+      { id: "c1", t: "provided those fathers are caring, warm, and actively involved in raising their children" },
+      { id: "c2", t: "unable to support their family" },
+      { id: "c3", t: "because mothers who have jobs or participate in interesting activities" },
+      { id: "c4", t: "feel more confident about themselves" },
+      { id: "c5", t: "helping reduce the impact of gender stereotypes in the family" },
+      { id: "c6", t: "which reflects a necessity for mothers to follow the traditional roles" },
+      { id: "c7", t: "handling different challenges in their lives" },
+      { id: "c8", t: "cannot afford to lose the father’s salary as a part of the income" }
+    ]
+  },
+  {
+    ex: 3,
+    title: "Task 3 · Word Formation",
+    badge: "18 points",
+    type: "lines",
+    shuffleItems: true,
+    focusMode: true,
+    instr: "Change the words in capitals to complete the sentences.",
+    items: [
+      { n: 1, t: "It's {{}} to take out comprehensive travel insurance before a long trip.", cue: "SENSE" },
+      { n: 2, t: "Her story about meeting the president was barely {{}}, but it was actually true!", cue: "BELIEVE" },
+      { n: 3, t: "The final grade is based on a combination of coursework and continuous {{}}.", cue: "ASSESS" },
+      { n: 4, t: "I find this university {{}} incredibly useful for learning new software.", cue: "TUTOR" },
+      { n: 5, t: "After the company restructured, he was sadly made {{}}.", cue: "EMPLOY" },
+      { n: 6, t: "The university offers many extracurricular {{}}, like debating and sports.", cue: "ACTIVE" },
+      { n: 7, t: "After a long {{}} about the project, we finally agreed on a topic.", cue: "DISCUSS" },
+      { n: 8, t: "A major {{}} of travelling off-season is that some attractions may be closed.", cue: "ADVANTAGE" },
+      { n: 9, t: "Making the decision to study abroad was one of the best {{}} I have ever made.", cue: "CHOOSE" },
+      { n: 10, t: "He felt {{}} in his new job because he lacked experience.", cue: "SECURE" },
+      { n: 11, t: "An attractive {{}} can influence your chances of getting a promotion.", cue: "APPEAR" },
+      { n: 12, t: "His first attempt to start a business was {{}}, but he learned from this experience.", cue: "SUCCESS" },
+      { n: 13, t: "Her main {{}} in the new role include managing the social media accounts.", cue: "RESPONSIBLE" },
+      { n: 14, t: "He decided to {{}} himself and pursue a completely new career in art.", cue: "INVENT" },
+      { n: 15, t: "If you have {{}} skin, you need to use special cream regularly.", cue: "SENSE" },
+      { n: 16, t: "Visiting the museum was an {{}} experience for the whole family.", cue: "EDUCATION" },
+      { n: 17, t: "Taking a public speaking course can be very {{}} for someone who is shy.", cue: "BENEFIT" },
+      { n: 18, t: "We were surprised by his {{}} to the good news.", cue: "REACT" }
+    ]
+  },
+  {
+    ex: 4,
+    title: "Task 4 · Grammar 1",
+    badge: "7 points",
+    type: "cloze",
+    focusMode: false,
+    instr: "Complete the text below with the correct form of the words in capitals.",
+    paras: [
+      "Doctor Watson found it pleasant {{1}} (BE) once more in Sherlock Holmes's office, where so many unusual adventures had their beginning.",
+      "He looked around him at everything in the room and at last his eyes {{2}} (COME) back to the bright, smiling face of Billy.",
+      "“There {{3}} (NOT SEEM) to be any change here recently, Billy. And I hope you {{4}} (SAY) the same about him.”",
+      "Billy threw a worried look at the closed door of the bedroom. “I think he {{5}} (SLEEP),” he said.",
+      "Dr. Watson wasn’t surprised to hear that his friend was in bed. Day and night was the same to Holmes while he {{6}} (WORK) on a difficult case.",
+      "“That means he is working on a new case,” he said to Billy.",
+      "“Yes, sir, and I am afraid for his health. He {{7}} (GET) thinner and thinner day by day.”"
+    ],
+    gaps: ["1","2","3","4","5","6","7"]
+  },
+  {
+    ex: 5,
+    title: "Task 5 · Grammar 2 (Transformations)",
+    badge: "7 points",
+    type: "transform",
+    shuffleItems: true,
+    focusMode: true,
+    instr: "Complete the sentences using the words in capital letters so that they mean the same as the first one. Do not change the word given. Use TWO to FIVE words including the word given.",
+    items: [
+      { n: 1, p: "In my childhood I used to go horse riding every week.", kw: "WOULD", t: "I {{}} every week in my childhood." },
+      { n: 2, p: "After sitting in front of the computer all day I felt sleepy.", kw: "BECAUSE", t: "I felt sleepy {{}} in front of the computer all day." },
+      { n: 3, p: "Liza rang me during my favourite TV programme.", kw: "I", t: "Liza rang me while {{}} my favourite TV programme." },
+      { n: 4, p: "I hate washing-up more than any other job in the kitchen.", kw: "LEAST", t: "Washing-up is my {{}} in the kitchen." },
+      { n: 5, p: "Caterina started cooking two hours ago, and she still hasn’t finished.", kw: "FOR", t: "Caterina {{}} two hours." },
+      { n: 6, p: "I don’t remember Mary being such a difficult person in the past.", kw: "USE", t: "Mary {{}} such a difficult person." },
+      { n: 7, p: "Nobody wants to help with the decorations.", kw: "INTERESTED", t: "Nobody {{}} with the decorations." }
+    ]
+  },
+  {
+    ex: 6,
+    title: "Task 6 · Vocabulary",
+    badge: "8 points",
+    type: "mcq",
+    shuffleItems: true,
+    focusMode: true,
+    instr: "Choose the best answer (A, B, C or D) to complete each sentence.",
+    items: [
+      { n: 1, q: "I know the exam will be difficult, but just remember to _______ your best.", opts: [
+        { id: "o1", t: "DO" }, { id: "o2", t: "MAKE" }, { id: "o3", t: "TAKE" }, { id: "o4", t: "HAVE" }
+      ]},
+      { n: 2, q: "We should not _______ preparing for the presentation until the last minute.", opts: [
+        { id: "o1", t: "PUT OF" }, { id: "o2", t: "MOVE DOWN" }, { id: "o3", t: "PUT OFF" }, { id: "o4", t: "TAKE AWAY" }
+      ]},
+      { n: 3, q: "Good nutrition plays _______ crucial role in maintaining your energy levels while studying.", opts: [
+        { id: "o1", t: "— (no article)" }, { id: "o2", t: "AN" }, { id: "o3", t: "THE" }, { id: "o4", t: "A" }
+      ]},
+      { n: 4, q: "To become more fluent, you need to work _______ your speaking skills regularly.", opts: [
+        { id: "o1", t: "ON" }, { id: "o2", t: "IN" }, { id: "o3", t: "UP" }, { id: "o4", t: "OVER" }
+      ]},
+      { n: 5, q: "Please make sure you submit your assignment on _______ time to avoid any penalties.", opts: [
+        { id: "o1", t: "THE" }, { id: "o2", t: "— (no article)" }, { id: "o3", t: "A" }, { id: "o4", t: "AN" }
+      ]},
+      { n: 6, q: "It's very difficult to _______ money from art when you just start.", opts: [
+        { id: "o1", t: "MAKE" }, { id: "o2", t: "DO" }, { id: "o3", t: "BREAK" }, { id: "o4", t: "LOSE" }
+      ]},
+      { n: 7, q: "The new student in our physics class is _______; she always has the answer.", opts: [
+        { id: "o1", t: "a bright spark" }, { id: "o2", t: "a bright flash" }, { id: "o3", t: "a bright star" }, { id: "o4", t: "a bright light" }
+      ]},
+      { n: 8, q: "Even when you find the subject challenging, you must keep _______ your studies.", opts: [
+        { id: "o1", t: "IN" }, { id: "o2", t: "DOWN" }, { id: "o3", t: "UP" }, { id: "o4", t: "AT" }
+      ]}
+    ]
+  },
+  {
+    ex: 7,
+    title: "Task 7 · Writing (Email)",
+    badge: "6 points · Teacher-graded separately",
+    manual: true,
+    type: "writing",
+    count: [100, 140],
+    fipiRange: [90, 154],
+    instr: "You have received an email message from your English-speaking pen-friend Jane. Write an email to Jane (100–140 words). Remember the rules of email writing.",
+    emailFrom: "Jane@mail.uk",
+    emailTo: "Russian_friend@ege.ru",
+    emailSubj: "travelling",
+    emailBody: "...Last summer I travelled to Spain and visited Barcelona's most popular tourist attractions. I know Moscow and St. Petersburg are great cities to visit in Russia. What other towns in Russia would you recommend me to visit? What are they famous for? What is the best season to explore these cities? Why?\nBy the way, I saw a mysterious place in Spain...",
+    emailPoints: [
+      "answer her questions;",
+      "ask 3 questions about the mysterious place."
+    ]
+  }
+];
+
+/* ===== Environment & Anti-Cheat Detection ===== */
+var PRIMARY_TOUCH = !!(window.matchMedia &&
+  window.matchMedia("(pointer: coarse)").matches &&
+  !window.matchMedia("(pointer: fine)").matches);
+var BASE_DPR = window.devicePixelRatio || 1;
+
+function isIPadOS() {
+  var ua = navigator.userAgent || "";
+  return /iPad/.test(ua) || (/Macintosh|Mac OS X/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function deviceLabel() {
+  var ua = navigator.userAgent || "";
+  var kind = "компьютер";
+  if (isIPadOS() || /Tablet|PlayBook|Silk/i.test(ua)) kind = "планшет";
+  else if (/Mobi|Android|iPhone|iPod/i.test(ua)) kind = "телефон";
+  var os = "неизвестная система";
+  if (isIPadOS()) os = "iPadOS";
+  else if (/iPhone|iPod/.test(ua)) os = "iOS";
+  else if (/Windows/.test(ua)) os = "Windows";
+  else if (/Mac OS X|Macintosh/.test(ua)) os = "macOS";
+  else if (/Android/.test(ua)) os = "Android";
+  else if (/Linux/.test(ua)) os = "Linux";
+  var br = "браузер";
+  if (/Edg\//.test(ua)) br = "Edge";
+  else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) br = "Chrome";
+  else if (/Firefox\//.test(ua)) br = "Firefox";
+  else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) br = "Safari";
+  return kind + " (" + os + ", " + br + ")";
+}
+
+/* ===== LocalStorage Helpers ===== */
+function lsGet(k) {
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+function hhmmss(ms) {
+  var d = new Date(ms || Date.now());
+  return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+}
+function fmtDateTime(ms) {
+  var d = new Date(ms || Date.now());
+  return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1) + "." + d.getFullYear() + ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+}
+function dur(ms) {
+  var s = Math.max(0, Math.round((ms || 0) / 1000));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  if (m > 0) return m + " мин " + r + " с";
+  return r + " с";
+}
+function countWords(txt) {
+  var s = String(txt || "").replace(/^\s+|\s+$/g, "");
+  if (!s) return 0;
+  return s.split(/\s+/).length;
+}
+function newSid() {
+  return "T" + Math.random().toString(36).slice(2, 6).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
+}
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+/* ===== State ===== */
+var S = null;
+var submitting = false;
+var submitSeq = 0;
+var timerId = null;
+var beaconInFlight = false;
+var awayOpenAt = 0;
+var devOpenAt = 0;
+var lastSplitT = 0;
+var lastDbgT = 0;
+var lastInnerW = window.innerWidth || 0;
+var activeQ = {};
+var screenEnterAt = 0;
+
+/* Audio state */
+var audioEl = null;
+var audioLastT = 0;
+var audioNeedsResume = false;
+var audioPlayingNow = false;
+var audioAutoResuming = false;
+
+function defaultState() {
+  var att = parseInt(lsGet(CONFIG.STORE_ATT) || "0", 10) + 1;
+  lsSet(CONFIG.STORE_ATT, String(att));
+  return {
+    sid: newSid(),
+    att: att,
+    firstName: "",
+    surname: "",
+    group: "",
+    startedAt: 0,
+    finished: false,
+    finishedAt: 0,
+    pendingSubmit: null,
+    beaconSent: false,
+    idx: 0,
+    ans: {},
+    orders: {},
+    screenMs: {},
+    plays: 0,
+    reloads: 0,
+    reloadLog: [],
+    away: [], awayN: 0,
+    devLog: [], devN: 0,
+    dbgLog: [], dbgN: 0,
+    keyLog: [], keyN: 0,
+    copyLog: [], copyN: 0,
+    pasteLog: [], pasteN: 0,
+    burstLog: [], burstN: 0,
+    splitLog: [], splitN: 0,
+    printLog: [], printN: 0
+  };
+}
+
+function saveState() {
+  if (!S) return;
+  lsSet(CONFIG.STORE_PROG, JSON.stringify(S));
+}
+
+function testOn() {
+  return !!(S && S.startedAt && !S.finished && !lsGet(CONFIG.STORE_DONE));
+}
+
+function initOrders() {
+  for (var i = 0; i < DATA.length; i++) {
+    var p = DATA[i];
+    if (p.shuffleItems && p.items && !S.orders["items_" + p.ex]) {
+      var idxs = [];
+      for (var k = 0; k < p.items.length; k++) idxs.push(k);
+      S.orders["items_" + p.ex] = shuffleArr(idxs);
+    }
+    if (p.shuffleBox && p.box && !S.orders["box_" + p.ex]) {
+      var bidxs = [];
+      for (var b = 0; b < p.box.length; b++) bidxs.push(b);
+      S.orders["box_" + p.ex] = shuffleArr(bidxs);
+    }
+    if (p.type === "mcq" && p.items) {
+      for (var m = 0; m < p.items.length; m++) {
+        var it = p.items[m];
+        var ok = "opt_" + p.ex + "." + it.n;
+        if (!S.orders[ok]) {
+          var oidxs = [];
+          for (var o = 0; o < it.opts.length; o++) oidxs.push(o);
+          S.orders[ok] = shuffleArr(oidxs);
+        }
+      }
+    }
+  }
+}
+
+/* ===== Watermark ===== */
+function applyWatermark() {
+  var wm = document.getElementById("wm-layer");
+  if (!wm || !S || !S.firstName) return;
+  var txt = (S.surname + " " + S.firstName + " · " + S.group + " · #" + S.sid).replace(/[<>&"']/g, "");
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">' +
+    '<path d="M0 200 L320 0 M-160 200 L160 0 M160 200 L480 0" stroke="#2f2a21" stroke-opacity="0.035" stroke-width="1"/>' +
+    '<text x="16" y="110" transform="rotate(-22 160 100)" fill="#2f2a21" fill-opacity="0.07" font-family="sans-serif" font-size="14" font-weight="600">' +
+    txt + '</text></svg>';
+  wm.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+}
+
+/* ===== Logging Helpers ===== */
+function pushEv(arrKey, nKey, entry) {
+  if (!testOn()) return;
+  S[nKey] = (S[nKey] || 0) + 1;
+  if (!S[arrKey]) S[arrKey] = [];
+  if (S[arrKey].length < CONFIG.EVENT_MAX) {
+    S[arrKey].push(entry);
+  }
+  saveState();
+}
+
+function recordScreenTime() {
+  if (!S || !screenEnterAt || !DATA[S.idx]) return;
+  var dt = Date.now() - screenEnterAt;
+  if (dt > 0) {
+    var ex = String(DATA[S.idx].ex);
+    S.screenMs[ex] = (S.screenMs[ex] || 0) + dt;
+  }
+  screenEnterAt = Date.now();
+}
+
+function closeModals() {
+  var vs = document.querySelectorAll(".veil");
+  for (var i = 0; i < vs.length; i++) {
+    if (vs[i].parentNode) vs[i].parentNode.removeChild(vs[i]);
+  }
+}
+
+/* ===== Privacy Curtain ===== */
+function showVeil() {
+  if (!testOn()) return;
+  document.body.classList.add("blurred");
+  var v = document.getElementById("privacy-veil");
+  if (v) v.classList.add("show");
+}
+function hideVeil() {
+  if (document.hidden) return;
+  document.body.classList.remove("blurred");
+  var v = document.getElementById("privacy-veil");
+  if (v) v.classList.remove("show");
+  if (audioNeedsResume && audioEl && S && S.plays <= CONFIG.AUDIO_PLAYS) {
+    updateAudioUI();
+  }
+}
+
+/* ===== Anti-Cheat Listeners (Bug #3 fixed: browser zoom scaling) ===== */
+function isDockedDevTools() {
+  if (PRIMARY_TOUCH) return false;
+  var dpr = window.devicePixelRatio || 1;
+  var liveZoom = dpr / BASE_DPR;
+  var ow = window.outerWidth || 0;
+  var oh = window.outerHeight || 0;
+  var iw = window.innerWidth || 0;
+  var ih = window.innerHeight || 0;
+  if (!ow || !iw) return false;
+
+  /* Adjust inner dimensions for live browser zoom relative to initial BASE_DPR */
+  var effW = Math.round(iw * liveZoom);
+  var effH = Math.round(ih * liveZoom);
+  var dw = ow - effW;
+  var dh = oh - effH;
+
+  /* Guard pre-existing browser zoom on page open (dpr > 1 where iw*dpr matches ow) */
+  if (Math.abs(liveZoom - 1) < 0.03 && dpr > 1.05) {
+    var scales = [1.1, 1.25, 1.33, 1.5, 1.75, 2.0];
+    var nearStd = false;
+    for (var i = 0; i < scales.length; i++) {
+      if (Math.abs(dpr - scales[i]) < 0.06) nearStd = true;
+    }
+    if (nearStd) {
+      var zDw = ow - Math.round(iw * dpr);
+      var zDh = oh - Math.round(ih * dpr);
+      if (zDw >= -30 && zDw <= 90 && zDh >= -30 && zDh <= 160) {
+        return false;
+      }
+    }
+  }
+  return (dw > 170 || dh > 170);
+}
+
+function isPhysLandscape() {
+  var w = window.screen ? window.screen.width : window.innerWidth;
+  var h = window.screen ? window.screen.height : window.innerHeight;
+  return w >= h;
+}
+
+function checkSplit() {
+  if (!testOn()) return;
+  var iw = window.innerWidth || 0;
+  if (Math.abs(iw - lastInnerW) < 20) return;
+  lastInnerW = iw;
+  var physW = window.screen ? (isPhysLandscape() ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) : iw;
+  if (physW >= 600 && iw < physW * 0.72) {
+    var now = Date.now();
+    if (now - lastSplitT > 10000) {
+      lastSplitT = now;
+      pushEv("splitLog", "splitN", { t: hhmmss(now), w: iw, pw: physW });
+    }
+  }
+}
+
+function closeOpenDevInterval() {
+  if (devOpenAt && S && S.devLog && S.devLog.length > 0) {
+    S.devLog[S.devLog.length - 1].d = Math.max(0, Date.now() - devOpenAt);
+    S.devLog[S.devLog.length - 1].last = Date.now();
+  }
+  devOpenAt = 0;
+}
+
+function wireAntiCheat() {
+  var vr = document.getElementById("veil-resume");
+  if (vr) {
+    vr.onclick = function() {
+      if (!document.hidden) hideVeil();
+    };
+  }
+
+  document.addEventListener("visibilitychange", function() {
+    if (!testOn()) return;
+    if (document.hidden) {
+      if (!awayOpenAt) awayOpenAt = Date.now();
+      showVeil();
+    } else {
+      if (awayOpenAt) {
+        var dt = Date.now() - awayOpenAt;
+        awayOpenAt = 0;
+        if (dt >= CONFIG.AWAY_MIN_MS) {
+          S.awayN = (S.awayN || 0) + 1;
+          if (S.away.length < CONFIG.AWAY_MAX) {
+            S.away.push({ t: hhmmss(Date.now()), d: dt });
+          }
+          saveState();
+        }
+      }
+    }
+  });
+
+  if (!PRIMARY_TOUCH) {
+    window.addEventListener("blur", function() {
+      if (!testOn()) return;
+      if (!awayOpenAt) awayOpenAt = Date.now();
+      showVeil();
+    });
+    window.addEventListener("focus", function() {
+      if (!testOn()) return;
+      if (awayOpenAt && !document.hidden) {
+        var dt = Date.now() - awayOpenAt;
+        awayOpenAt = 0;
+        if (dt >= CONFIG.AWAY_MIN_MS) {
+          S.awayN = (S.awayN || 0) + 1;
+          if (S.away.length < CONFIG.AWAY_MAX) {
+            S.away.push({ t: hhmmss(Date.now()), d: dt });
+          }
+          saveState();
+        }
+      }
+    });
+  }
+
+  window.addEventListener("pagehide", function() {
+    if (!testOn()) return;
+    if (awayOpenAt) {
+      var dt = Date.now() - awayOpenAt;
+      if (dt >= 700 && dt >= CONFIG.AWAY_MIN_MS) {
+        S.awayN = (S.awayN || 0) + 1;
+        if (S.away.length < CONFIG.AWAY_MAX) S.away.push({ t: hhmmss(Date.now()), d: dt });
+      }
+      awayOpenAt = 0;
+    }
+    closeOpenDevInterval();
+    recordScreenTime();
+    saveState();
+  });
+
+  window.addEventListener("resize", checkSplit);
+  window.addEventListener("orientationchange", function() {
+    setTimeout(function() { lastInnerW = window.innerWidth || 0; }, 350);
+  });
+
+  document.addEventListener("contextmenu", function(e) {
+    if (testOn()) e.preventDefault();
+  });
+  document.addEventListener("copy", function(e) {
+    if (!testOn()) return;
+    e.preventDefault();
+    pushEv("copyLog", "copyN", { t: hhmmss(Date.now()), k: "copy" });
+  });
+  document.addEventListener("cut", function(e) {
+    if (!testOn()) return;
+    e.preventDefault();
+    pushEv("copyLog", "copyN", { t: hhmmss(Date.now()), k: "cut" });
+  });
+  document.addEventListener("dragstart", function(e) {
+    if (!testOn()) return;
+    e.preventDefault();
+    pushEv("copyLog", "copyN", { t: hhmmss(Date.now()), k: "drag" });
+  });
+  document.addEventListener("paste", function(e) {
+    if (!testOn()) return;
+    e.preventDefault();
+    pushEv("pasteLog", "pasteN", { t: hhmmss(Date.now()), k: "paste" });
+  });
+  document.addEventListener("drop", function(e) {
+    if (!testOn()) return;
+    e.preventDefault();
+    pushEv("pasteLog", "pasteN", { t: hhmmss(Date.now()), k: "drop" });
+  });
+  document.addEventListener("beforeinput", function(e) {
+    if (!testOn()) return;
+    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") {
+      e.preventDefault();
+      pushEv("pasteLog", "pasteN", { t: hhmmss(Date.now()), k: e.inputType });
+    }
+  });
+  window.addEventListener("beforeprint", function() {
+    if (testOn()) pushEv("printLog", "printN", { t: hhmmss(Date.now()), k: "print" });
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (!testOn()) return;
+    var k = (e.key || "").toUpperCase();
+    var c = e.code || "";
+    var ctrl = e.ctrlKey || e.metaKey;
+    var alt = e.altKey;
+    var sh = e.shiftKey;
+    var isDev = (k === "F12" || c === "F12") ||
+      (ctrl && sh && (k === "I" || k === "J" || k === "C" || k === "K" || c === "KeyI" || c === "KeyJ" || c === "KeyC" || c === "KeyK")) ||
+      (e.metaKey && alt && (k === "I" || k === "J" || k === "C" || k === "K" || k === "U" || c === "KeyI" || c === "KeyJ" || c === "KeyC" || c === "KeyK" || c === "KeyU")) ||
+      (ctrl && (k === "U" || k === "S" || c === "KeyU" || c === "KeyS"));
+    var isPrint = ctrl && (k === "P" || c === "KeyP");
+    if (isDev) {
+      e.preventDefault();
+      pushEv("keyLog", "keyN", { t: hhmmss(Date.now()), k: (e.key || c) });
+      showVeil();
+    } else if (isPrint) {
+      e.preventDefault();
+      pushEv("printLog", "printN", { t: hhmmss(Date.now()), k: "Ctrl+P" });
+    }
+  });
+
+  if (!PRIMARY_TOUCH) {
+    setInterval(function() {
+      if (!testOn()) return;
+      var open = isDockedDevTools();
+      var now = Date.now();
+      if (open && !devOpenAt) {
+        devOpenAt = now;
+        pushEv("devLog", "devN", { t: hhmmss(now), d: 0, last: now });
+      } else if (!open && devOpenAt) {
+        closeOpenDevInterval();
+        saveState();
+      } else if (open && devOpenAt && S.devLog.length > 0) {
+        S.devLog[S.devLog.length - 1].d = now - devOpenAt;
+        S.devLog[S.devLog.length - 1].last = now;
+      }
+    }, 2500);
+
+    setInterval(function() {
+      if (!testOn() || document.hidden) return;
+      var now = Date.now();
+      if (now - lastDbgT < 10000) return;
+      var p0 = (window.performance && performance.now) ? performance.now() : now;
+      var w0 = Date.now();
+      (function(){ debugger; })();
+      var p1 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var w1 = Date.now();
+      var dtPerf = p1 - p0;
+      var dtWall = w1 - w0;
+      if (!document.hidden && dtPerf >= 450 && dtPerf <= 120000 && Math.abs(dtWall - dtPerf) < 1500) {
+        lastDbgT = now;
+        pushEv("dbgLog", "dbgN", { t: hhmmss(now), d: Math.round(dtPerf) });
+        showVeil();
+      }
+    }, 3500);
+  }
+}
+
+/* ===== Build Russian Integrity Report ===== */
+function buildIntegrityReport() {
+  var flags = 0;
+  var details = [];
+  if (S.awayN > 0) {
+    flags++;
+    details.push("• Уход со страницы теста: " + S.awayN + " раз(а).\n  Пояснение: ученик переключался на другую вкладку, открывал другое приложение или сворачивал браузер минимум на 2 секунды (например, чтобы заглянуть в переводчик, учебник или переписку).");
+  }
+  if (S.devN > 0) {
+    flags++;
+    details.push("• Открытие скрытой панели просмотра кода страницы: " + S.devN + " раз(а).\n  Пояснение: окно теста резко сузилось так, как это бывает при попытке заглянуть во внутренний код страницы (ученики иногда ищут там ответы, хотя в этом тесте их нет). Редко срабатывает случайно при открытой боковой панели закладок или нестандартном масштабе экрана.");
+  }
+  if (S.dbgN > 0) {
+    flags++;
+    details.push("• Попытка изучить код страницы в отдельном окне: " + S.dbgN + " раз(а).\n  Пояснение: сработала защита от просмотра внутреннего устройства теста в отдельном окне браузера. Очень редко может возникнуть при сильном подвисании слабого компьютера.");
+  }
+  if (S.keyN > 0) {
+    flags++;
+    details.push("• Попытка открыть код или сохранить страницу с помощью клавиш: " + S.keyN + " раз(а).\n  Пояснение: ученик нажимал служебные сочетания клавиш, которыми обычно пытаются сохранить задания на компьютер или заглянуть в технический код страницы.");
+  }
+  if (S.copyN > 0) {
+    flags++;
+    details.push("• Попытка скопировать текст задания: " + S.copyN + " раз(а).\n  Пояснение: ученик пытался скопировать или перетащить текст с экрана (например, чтобы вставить вопрос в переводчик или нейросеть). Копирование было заблокировано.");
+  }
+  if (S.pasteN > 0) {
+    flags++;
+    details.push("• Попытка вставить готовый текст в ответ: " + S.pasteN + " раз(а).\n  Пояснение: ученик пытался вставить заранее скопированный текст в поле ответа. Вставка была заблокирована.");
+  }
+  if (S.burstN > 0) {
+    flags++;
+    details.push("• Мгновенное появление готового текста (8 и более букв за раз): " + S.burstN + " раз(а).\n  Пояснение: фрагмент ответа появился целиком слишком быстро для обычного набора на клавиатуре (обычная отмена ввода исключена). Такое бывает при использовании сторонних программ или автоподстановки.");
+  }
+  if (S.splitN > 0) {
+    flags++;
+    details.push("• Экран разделён на два окна: " + S.splitN + " раз(а).\n  Пояснение: окно с тестом было сильно сужено — возможно, рядом была открыта шпаргалка, переводчик или другой сайт. Также это может происходить, если рядом открыто окно видеозвонка (Zoom).");
+  }
+  if (S.printN > 0) {
+    flags++;
+    details.push("• Попытка распечатать или сохранить тест в PDF: " + S.printN + " раз(а).\n  Пояснение: ученик пытался отправить страницу на печать или сохранить её как файл.");
+  }
+  if (S.reloads >= 2) {
+    flags++;
+    details.push("• Повторные перезагрузки страницы во время теста: " + S.reloads + " раз(а).\n  Пояснение: ученик несколько раз обновлял страницу до завершения работы (иногда так пытаются сбросить таймер или заново включить аудиозапись).");
+  }
+
+  var head = "";
+  if (flags === 0) head = "ИТОГ: Без нарушений (подозрительных действий не замечено)";
+  else if (flags <= 2) head = "ИТОГ: Есть замечания (поводов для внимания: " + flags + ")";
+  else head = "ИТОГ: Высокий риск списывания (видов нарушений: " + flags + ")";
+
+  var lines = [head];
+  if (details.length > 0) {
+    lines.push("");
+    lines.push("ЧТО ВЫЗВАЛО ПОДОЗРЕНИЯ:");
+    lines.push(details.join("\n"));
+  }
+
+  var evs = [];
+  var i;
+  var formatEvent = function(arr, fn, prio) {
+    if (!arr) return;
+    for (i = 0; i < arr.length; i++) {
+      var item = arr[i];
+      evs.push({ t: item.t || "00:00:00", s: "[" + (item.t || "--:--:--") + "] " + fn(item), p: prio });
+    }
+  };
+  formatEvent(S.devLog, function(it) { return "Открыта скрытая панель просмотра кода страницы" + (it.d ? " (" + dur(it.d) + ")" : ""); }, 1);
+  formatEvent(S.dbgLog, function() { return "Попытка изучить код страницы в отдельном окне"; }, 1);
+  formatEvent(S.keyLog, function() { return "Нажатие служебной комбинации клавиш для просмотра кода"; }, 1);
+  formatEvent(S.copyLog, function(it) {
+    if (it.k === "cut") return "Попытка вырезать текст со страницы";
+    if (it.k === "drag") return "Попытка перетащить текст со страницы";
+    return "Попытка скопировать текст задания";
+  }, 1);
+  formatEvent(S.pasteLog, function() { return "Попытка вставить готовый текст в поле ответа"; }, 1);
+  formatEvent(S.burstLog, function(it) {
+    var qn = it.k ? String(it.k).split(":")[0] : "";
+    return "Мгновенное появление текста в поле ответа" + (qn ? " (задание " + qn + ")" : "");
+  }, 1);
+  formatEvent(S.splitLog, function() { return "Окно теста сильно сужено (разделение экрана)"; }, 1);
+  formatEvent(S.printLog, function() { return "Попытка распечатать или сохранить страницу"; }, 1);
+  formatEvent(S.reloadLog, function() { return "Перезагрузка страницы теста"; }, 1);
+  formatEvent(S.away, function(it) { return "Уход со страницы теста" + (it.d ? " (" + dur(it.d) + ")" : ""); }, 2);
+
+  if (evs.length > CONFIG.TIMELINE_MAX) {
+    evs.sort(function(a, b) { return a.p - b.p; });
+    evs = evs.slice(0, CONFIG.TIMELINE_MAX);
+  }
+  evs.sort(function(a, b) { return a.t < b.t ? -1 : (a.t > b.t ? 1 : 0); });
+
+  if (evs.length > 0) {
+    lines.push("");
+    lines.push("ХРОНОЛОГИЯ СОБЫТИЙ ПО ВРЕМЕНИ:");
+    for (i = 0; i < evs.length; i++) lines.push(evs[i].s);
+  }
+
+  var footLines = [];
+  if (S.reloads === 1) footLines.push("Примечание: страница была перезагружена 1 раз (чаще всего это происходит при кратковременном сбое интернета).");
+  var cmin = S.startedAt ? Math.max(0, Math.round(((S.finishedAt || Date.now()) - S.startedAt) / 60000)) : 0;
+  footLines.push("Время выполнения: начало " + fmtDateTime(S.startedAt) + " · сдача " + hhmmss(S.finishedAt || Date.now()).slice(0, 5) + " · " + cmin + " мин из " + CONFIG.MINUTES);
+  var perTask = [];
+  for (i = 0; i < DATA.length; i++) {
+    var ex = String(DATA[i].ex);
+    perTask.push("№" + ex + " — " + dur(S.screenMs[ex] || 0));
+  }
+  footLines.push("По заданиям: " + perTask.join(" · "));
+  footLines.push("Устройство: " + deviceLabel() + " · Попытка №" + S.att + " · Код работы #" + S.sid);
+
+  var headPart = lines.join("\n");
+  var footPart = "\n\n" + footLines.join("\n");
+  if (headPart.length + footPart.length > CONFIG.INT_LIMIT) {
+    var maxHead = Math.max(200, CONFIG.INT_LIMIT - footPart.length - 40);
+    headPart = headPart.slice(0, maxHead) + "\n… (часть журнала сокращена)";
+  }
+  return headPart + footPart;
+}
+
+/* ===== Collect Raw Answers (Auto-Graded JSON + Separate Writing 37) ===== */
+function collectRawAnswers() {
+  var ans = {};
+  for (var i = 0; i < DATA.length; i++) {
+    var p = DATA[i];
+    if (p.manual) continue;
+    var items = partItems(p);
+    for (var j = 0; j < items.length; j++) {
+      var fields = items[j].fields;
+      for (var k = 0; k < fields.length; k++) {
+        var key = fields[k];
+        var v = S.ans[key];
+        ans[key] = (typeof v === "string") ? v.replace(/^\s+|\s+$/g, "") : "";
+      }
+    }
+  }
+  return ans;
+}
+
+function getWriting37Text() {
+  var v = S.ans["7.1"];
+  return (typeof v === "string") ? v : "";
+}
+
+/* ===== Triple Delivery (POST-only + High-Concurrency Jitter) ===== */
+function toURLParams(pairs) {
+  var p = new URLSearchParams();
+  for (var i = 0; i < pairs.length; i++) {
+    p.append(pairs[i][0], pairs[i][1]);
+  }
+  return p;
+}
+
+function sendFetch(pairs, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    var done = false;
+    var to = setTimeout(function() {
+      if (!done) { done = true; reject(new Error("timeout")); }
+    }, timeoutMs || 8000);
+    if (!window.fetch || !window.URLSearchParams) {
+      clearTimeout(to); done = true; reject(new Error("no-fetch")); return;
+    }
+    fetch(CONFIG.FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      body: toURLParams(pairs)
+    }).then(function() {
+      if (!done) { done = true; clearTimeout(to); resolve(); }
+    }, function(err) {
+      if (!done) { done = true; clearTimeout(to); reject(err); }
+    });
+  });
+}
+
+function sendIframe(pairs, sinkId, timeoutMs) {
+  return new Promise(function(resolve, reject) {
+    var sink = document.getElementById(sinkId || "gfsink");
+    if (!sink) { reject(new Error("no-sink")); return; }
+    var done = false;
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = CONFIG.FORM_ACTION;
+    form.target = sink.name || sinkId;
+    form.style.display = "none";
+    for (var i = 0; i < pairs.length; i++) {
+      var inp = document.createElement("textarea");
+      inp.name = pairs[i][0];
+      inp.value = pairs[i][1];
+      form.appendChild(inp);
+    }
+    var to = setTimeout(function() {
+      if (!done) {
+        done = true;
+        sink.onload = null;
+        if (form.parentNode) form.parentNode.removeChild(form);
+        reject(new Error("iframe-timeout"));
+      }
+    }, timeoutMs || 8000);
+    sink.onload = function() {
+      if (!done) {
+        done = true;
+        clearTimeout(to);
+        sink.onload = null;
+        if (form.parentNode) form.parentNode.removeChild(form);
+        resolve();
+      }
+    };
+    document.body.appendChild(form);
+    try { form.submit(); } catch (e) {
+      if (!done) { done = true; clearTimeout(to); reject(e); }
+    }
+  });
+}
+
+function deliver(pairs, sinkId) {
+  return sendFetch(pairs, 8000).catch(function() {
+    return new Promise(function(res, rej) {
+      setTimeout(function() {
+        sendFetch(pairs, 8000).then(res, function() {
+          sendIframe(pairs, sinkId, 8000).then(res, rej);
+        });
+      }, 1500);
+    });
+  });
+}
+
+function sendStartBeacon() {
+  if (!S || S.beaconSent || beaconInFlight) return;
+  beaconInFlight = true;
+  var delay = 500 + Math.floor(Math.random() * 4500);
+  setTimeout(function() {
+    var payload = JSON.stringify({
+      zkv_start: 1,
+      sid: S.sid,
+      test: CONFIG.TEST_LABEL,
+      att: S.att
+    });
+    var pairs = [
+      [CONFIG.ENTRY.firstName, S.firstName],
+      [CONFIG.ENTRY.surname, S.surname],
+      [CONFIG.ENTRY.group, S.group],
+      [CONFIG.ENTRY.testScore, "START"],
+      [CONFIG.ENTRY.testErrors, payload],
+      [CONFIG.ENTRY.integrity, "Начало теста · Код работы #" + S.sid + " · Попытка №" + S.att + " · " + deviceLabel()],
+      [CONFIG.ENTRY.writing37, ""]
+    ];
+    deliver(pairs, "gfsink_start").then(function() {
+      S.beaconSent = true;
+      beaconInFlight = false;
+      saveState();
+    }, function() {
+      beaconInFlight = false;
+    });
+  }, delay);
+}
+
+window.addEventListener("online", function() {
+  if (S && S.startedAt && !S.finished && !S.beaconSent && !beaconInFlight) {
+    sendStartBeacon();
+  }
+});
+
+/* ===== Part Helpers ===== */
+function partItems(p) {
+  var out = [];
+  var i;
+  if (p.type === "mcq") {
+    for (i = 0; i < p.items.length; i++) {
+      var k = p.ex + "." + p.items[i].n;
+      out.push({ id: k, fields: [k] });
+    }
+  } else if (p.type === "chips" || p.type === "cloze") {
+    for (i = 0; i < p.gaps.length; i++) {
+      var gk = p.ex + "." + p.gaps[i];
+      out.push({ id: gk, fields: [gk] });
+    }
+  } else if (p.type === "lines" || p.type === "transform") {
+    for (i = 0; i < p.items.length; i++) {
+      var lk = p.ex + "." + p.items[i].n;
+      out.push({ id: lk, fields: [lk] });
+    }
+  } else if (p.type === "writing") {
+    var wk = p.ex + ".1";
+    out.push({ id: wk, fields: [wk] });
+  }
+  return out;
+}
+
+function blanksOn(p) {
+  var items = partItems(p);
+  var miss = 0;
+  for (var i = 0; i < items.length; i++) {
+    var f = items[i].fields;
+    for (var j = 0; j < f.length; j++) {
+      var v = S.ans[f[j]];
+      if (!v || !String(v).replace(/^\s+|\s+$/g, "")) miss++;
+    }
+  }
+  return miss;
+}
+
+/* ===== Audio Player (Bug #2 fixed: blocks media-key pause, falls back to Resume only on iOS/hidden/reject) ===== */
+function stopAudioOnLeave() {
+  if (audioEl) {
+    try {
+      audioEl.onpause = null;
+      audioEl.pause();
+    } catch (e) {}
+  }
+  audioEl = null;
+  audioPlayingNow = false;
+  audioNeedsResume = false;
+  audioAutoResuming = false;
+  audioLastT = 0;
+}
+
+function updateAudioUI() {
+  var btn = document.getElementById("audio-btn");
+  var st = document.getElementById("audio-status");
+  if (!btn || !st) return;
+  var left = Math.max(0, CONFIG.AUDIO_PLAYS - (S.plays || 0));
+  if (audioNeedsResume) {
+    btn.disabled = false;
+    btn.textContent = "Resume recording";
+    st.textContent = "Playback was interrupted. Tap Resume recording to continue.";
+  } else if (audioPlayingNow) {
+    btn.disabled = true;
+    btn.textContent = "Playing…";
+    st.textContent = "Playing recording (" + S.plays + "/" + CONFIG.AUDIO_PLAYS + "). Pause and seek are disabled.";
+  } else if (left <= 0) {
+    btn.disabled = true;
+    btn.textContent = "No plays left (0/" + CONFIG.AUDIO_PLAYS + ")";
+    st.textContent = "You have used both plays of this recording.";
+  } else {
+    btn.disabled = false;
+    btn.textContent = "Play recording (" + left + " left)";
+    st.textContent = "You can listen to the interview up to " + CONFIG.AUDIO_PLAYS + " times.";
+  }
+}
+
+function wireAudio() {
+  var a = document.getElementById("listening-audio");
+  var btn = document.getElementById("audio-btn");
+  var fill = document.getElementById("audio-fill");
+  if (!a || !btn) return;
+  audioEl = a;
+  var burnedThisPlay = false;
+
+  a.onplaying = function() {
+    audioPlayingNow = true;
+    audioNeedsResume = false;
+    audioAutoResuming = false;
+    if (!burnedThisPlay) {
+      burnedThisPlay = true;
+      S.plays = (S.plays || 0) + 1;
+      saveState();
+    }
+    updateAudioUI();
+  };
+  a.ontimeupdate = function() {
+    if (a.currentTime > audioLastT) audioLastT = a.currentTime;
+    if (fill && a.duration && isFinite(a.duration)) {
+      fill.style.width = Math.min(100, (a.currentTime / a.duration) * 100) + "%";
+    }
+  };
+  a.onseeking = function() {
+    if (Math.abs(a.currentTime - audioLastT) > 1.2) {
+      a.currentTime = audioLastT;
+    }
+  };
+  a.onpause = function() {
+    if (a.ended || !audioPlayingNow || !testOn()) return;
+    if (!document.hidden && !audioAutoResuming) {
+      audioAutoResuming = true;
+      try {
+        var pr = a.play();
+        if (pr && pr.then) {
+          pr.then(function() {
+            audioAutoResuming = false;
+          }, function() {
+            audioAutoResuming = false;
+            audioNeedsResume = true;
+            audioPlayingNow = false;
+            updateAudioUI();
+          });
+        } else {
+          audioAutoResuming = false;
+        }
+        return;
+      } catch (e) {
+        audioAutoResuming = false;
+      }
+    }
+    audioNeedsResume = true;
+    audioPlayingNow = false;
+    updateAudioUI();
+  };
+  a.onerror = function() {
+    if (burnedThisPlay && audioLastT < 3 && S.plays > 0) {
+      S.plays--;
+      burnedThisPlay = false;
+      saveState();
+    }
+    audioPlayingNow = false;
+    audioNeedsResume = false;
+    audioAutoResuming = false;
+    var st = document.getElementById("audio-status");
+    if (st) st.textContent = "Audio could not be loaded (check ./audio.mp3). You can try again.";
+    btn.disabled = false;
+  };
+  a.onended = function() {
+    audioPlayingNow = false;
+    audioNeedsResume = false;
+    audioAutoResuming = false;
+    audioLastT = 0;
+    burnedThisPlay = false;
+    if (fill) fill.style.width = "100%";
+    updateAudioUI();
+  };
+
+  btn.onclick = function() {
+    if (!testOn()) return;
+    if (!audioNeedsResume && (S.plays || 0) >= CONFIG.AUDIO_PLAYS) return;
+    try {
+      var pr = a.play();
+      if (pr && pr.then) {
+        pr.then(function() {
+          audioNeedsResume = false;
+        }, function() {
+          audioNeedsResume = true;
+          audioPlayingNow = false;
+          updateAudioUI();
+        });
+      }
+    } catch (e) {
+      audioNeedsResume = true;
+      updateAudioUI();
+    }
+  };
+  updateAudioUI();
+}
+
+/* ===== Rendering ===== */
+function partHTML(p) {
+  var h = "";
+  h += '<div class="card">';
+  h += '<div class="badge' + (p.manual ? ' manual' : '') + '">' + esc(p.badge) + '</div>';
+  h += '<h2>' + esc(p.title) + '</h2>';
+  h += '<div class="instr">' + esc(p.instr) + '</div>';
+
+  if (p.audio) {
+    h += '<audio id="listening-audio" src="./audio.mp3?v=' + CONFIG.ASSET_VERSION + '" preload="metadata" style="display:none"></audio>';
+    h += '<div class="audio-box">';
+    h += '<button type="button" class="btn" id="audio-btn">Play recording</button>';
+    h += '<div class="audio-meta"><div class="audio-status" id="audio-status"></div><div class="audio-bar"><div class="audio-fill" id="audio-fill"></div></div></div>';
+    h += '</div>';
+  }
+
+  var scopeCls = p.focusMode ? 'focus-scope' : '';
+  h += '<div class="' + scopeCls + '" id="scope-' + p.ex + '">';
+
+  if (p.type === "mcq") {
+    var order = S.orders["items_" + p.ex];
+    var list = [];
+    if (order) { for (var oi = 0; oi < order.length; oi++) list.push(p.items[order[oi]]); }
+    else list = p.items;
+    var actId = activeQ[p.ex] || (list[0] ? p.ex + "." + list[0].n : "");
+    activeQ[p.ex] = actId;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var key = p.ex + "." + it.n;
+      var cur = S.ans[key] || "";
+      var isAct = (!p.focusMode || key === actId);
+      h += '<div class="q' + (isAct ? ' q-active' : '') + '" data-qid="' + key + '">';
+      h += '<div class="q-stem">' + it.n + '. ' + esc(it.q) + '</div>';
+      h += '<div class="opts">';
+      var oOrd = S.orders["opt_" + key];
+      var opts = [];
+      if (oOrd) { for (var oo = 0; oo < oOrd.length; oo++) opts.push(it.opts[oOrd[oo]]); }
+      else opts = it.opts;
+      for (var j = 0; j < opts.length; j++) {
+        var op = opts[j];
+        var sel = (cur === op.id);
+        var letter = String.fromCharCode(65 + j);
+        h += '<label class="opt' + (sel ? ' sel' : '') + '">';
+        h += '<input type="radio" name="r_' + key + '" value="' + op.id + '" data-key="' + key + '"' + (sel ? ' checked' : '') + '>';
+        h += '<span><b>' + letter + ')</b> ' + esc(op.t) + '</span>';
+        h += '</label>';
+      }
+      h += '</div></div>';
+    }
+  } else if (p.type === "chips") {
+    h += '<div class="bank-box">';
+    var bOrd = S.orders["box_" + p.ex];
+    var used = {};
+    for (var gi = 0; gi < p.gaps.length; gi++) {
+      var uv = S.ans[p.ex + "." + p.gaps[gi]];
+      if (uv) used[uv] = true;
+    }
+    var boxList = [];
+    if (bOrd) { for (var bi = 0; bi < bOrd.length; bi++) boxList.push(p.box[bOrd[bi]]); }
+    else boxList = p.box;
+    var idToLet = {};
+    for (var bl = 0; bl < boxList.length; bl++) {
+      var bItem = boxList[bl];
+      var bLet = String.fromCharCode(65 + bl);
+      idToLet[bItem.id] = bLet;
+      h += '<div class="bank-item' + (used[bItem.id] ? ' used' : '') + '"><span class="chip-id">' + bLet + '.</span><span>' + esc(bItem.t) + '</span></div>';
+    }
+    h += '</div>';
+    h += '<div class="passage">';
+    if (p.heading) h += '<h3 style="margin-bottom:10px">' + esc(p.heading) + '</h3>';
+    for (var pi = 0; pi < p.paras.length; pi++) {
+      var txt = esc(p.paras[pi]).replace(/\{\{(\d+)\}\}/g, function(_, gn) {
+        var gk = p.ex + "." + gn;
+        var val = S.ans[gk] || "";
+        var lbl = val ? (gn + ": " + (idToLet[val] || val)) : ("(" + gn + ")");
+        return '<button type="button" class="gap-btn' + (val ? ' filled' : '') + '" data-gap="' + gk + '">' + esc(lbl) + '</button>';
+      });
+      h += '<p>' + txt + '</p>';
+    }
+    h += '</div>';
+  } else if (p.type === "lines") {
+    var lOrd = S.orders["items_" + p.ex];
+    var lList = [];
+    if (lOrd) { for (var li = 0; li < lOrd.length; li++) lList.push(p.items[lOrd[li]]); }
+    else lList = p.items;
+    var lAct = activeQ[p.ex] || (lList[0] ? p.ex + "." + lList[0].n : "");
+    activeQ[p.ex] = lAct;
+    for (var k = 0; k < lList.length; k++) {
+      var lit = lList[k];
+      var lkey = p.ex + "." + lit.n;
+      var lval = S.ans[lkey] || "";
+      var lisAct = (!p.focusMode || lkey === lAct);
+      var lineHtml = esc(lit.t).replace(/\{\{\}\}/g, '<input type="text" class="inl" data-key="' + lkey + '" value="' + esc(lval) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">');
+      h += '<div class="q' + (lisAct ? ' q-active' : '') + '" data-qid="' + lkey + '">';
+      h += '<div><b>' + lit.n + '.</b> ' + lineHtml + (lit.cue ? ' <span class="cue">' + esc(lit.cue) + '</span>' : '') + '</div>';
+      h += '</div>';
+    }
+  } else if (p.type === "cloze") {
+    h += '<div class="passage">';
+    for (var cp = 0; cp < p.paras.length; cp++) {
+      var ctxt = esc(p.paras[cp]).replace(/\{\{(\d+)\}\}/g, function(_, cn) {
+        var ck = p.ex + "." + cn;
+        var cval = S.ans[ck] || "";
+        return '<b>(' + cn + ')</b> <input type="text" class="inl" data-key="' + ck + '" value="' + esc(cval) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">';
+      });
+      h += '<p>' + ctxt + '</p>';
+    }
+    h += '</div>';
+  } else if (p.type === "transform") {
+    var tOrd = S.orders["items_" + p.ex];
+    var tList = [];
+    if (tOrd) { for (var ti = 0; ti < tOrd.length; ti++) tList.push(p.items[tOrd[ti]]); }
+    else tList = p.items;
+    var tAct = activeQ[p.ex] || (tList[0] ? p.ex + "." + tList[0].n : "");
+    activeQ[p.ex] = tAct;
+    for (var tk = 0; tk < tList.length; tk++) {
+      var tit = tList[tk];
+      var tkey = p.ex + "." + tit.n;
+      var tval = S.ans[tkey] || "";
+      var tisAct = (!p.focusMode || tkey === tAct);
+      var tHtml = esc(tit.t).replace(/\{\{\}\}/g, '<input type="text" class="inl wide" data-key="' + tkey + '" value="' + esc(tval) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">');
+      h += '<div class="q' + (tisAct ? ' q-active' : '') + '" data-qid="' + tkey + '">';
+      h += '<div style="margin-bottom:4px"><b>' + tit.n + '.</b> ' + esc(tit.p) + ' <span class="cue">' + esc(tit.kw) + '</span></div>';
+      h += '<div>' + tHtml + '</div>';
+      h += '</div>';
+    }
+  } else if (p.type === "writing") {
+    var wkey = p.ex + ".1";
+    var wval = S.ans[wkey] || "";
+    var wc = countWords(wval);
+    var lo = p.fipiRange ? p.fipiRange[0] : p.count[0];
+    var hi = p.fipiRange ? p.fipiRange[1] : p.count[1];
+    var wcCls = (wc >= lo && wc <= hi) ? "ok" : ((wc > 0) ? "warn" : "");
+    h += '<div class="email-card">';
+    h += '<div class="email-hdr"><b>From:</b> ' + esc(p.emailFrom) + ' &nbsp;|&nbsp; <b>To:</b> ' + esc(p.emailTo) + ' &nbsp;|&nbsp; <b>Subject:</b> ' + esc(p.emailSubj) + '</div>';
+    h += '<p style="margin:0 0 10px; white-space:pre-wrap">' + esc(p.emailBody) + '</p>';
+    h += '<div style="font-weight:600; margin-bottom:4px">In your message:</div><ul style="margin:0; padding-left:20px">';
+    for (var wp = 0; wp < p.emailPoints.length; wp++) h += '<li>' + esc(p.emailPoints[wp]) + '</li>';
+    h += '</ul></div>';
+    h += '<textarea class="ta" id="ta-' + wkey + '" data-key="' + wkey + '" maxlength="5000" placeholder="Write your email here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">' + esc(wval) + '</textarea>';
+    h += '<div class="wc-row"><span>Target: ' + p.count[0] + '–' + p.count[1] + ' words (acceptable range: ' + lo + '–' + hi + ')</span><span class="wc-pill ' + wcCls + '" id="wc-' + wkey + '">' + wc + ' words</span></div>';
+  }
+
+  h += '</div></div>';
+  return h;
+}
+
+/* Bug #4 fixed: preserve Task 2 elapsed time and scroll position when choosing a phrase */
+function picker(p, gapKey) {
+  if (!testOn()) return;
+  var bOrd = S.orders["box_" + p.ex];
+  var boxList = [];
+  if (bOrd) { for (var i = 0; i < bOrd.length; i++) boxList.push(p.box[bOrd[i]]); }
+  else boxList = p.box;
+
+  var cur = S.ans[gapKey] || "";
+  var v = document.createElement("div");
+  v.className = "veil";
+  var m = document.createElement("div");
+  m.className = "modal";
+  var html = '<h3>Choose a phrase for gap (' + esc(gapKey.split(".")[1]) + ')</h3>';
+  for (var j = 0; j < boxList.length; j++) {
+    var b = boxList[j];
+    var lettr = String.fromCharCode(65 + j);
+    html += '<button type="button" class="pick-opt' + (cur === b.id ? ' sel' : '') + '" data-cid="' + b.id + '"><b>' + lettr + '.</b> ' + esc(b.t) + '</button>';
+  }
+  html += '<div class="modal-actions"><button type="button" class="btn sec" id="pk-clear">Clear gap</button><button type="button" class="btn sec" id="pk-close">Cancel</button></div>';
+  m.innerHTML = html;
+  v.appendChild(m);
+  document.body.appendChild(v);
+
+  var close = function() { if (v.parentNode) v.parentNode.removeChild(v); };
+  m.querySelector("#pk-close").onclick = close;
+  m.querySelector("#pk-clear").onclick = function() {
+    if (!testOn()) return;
+    recordScreenTime();
+    delete S.ans[gapKey];
+    saveState(); close(); renderScreen(true);
+  };
+  var btns = m.querySelectorAll(".pick-opt");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].onclick = function() {
+      if (!testOn()) return;
+      recordScreenTime();
+      S.ans[gapKey] = this.getAttribute("data-cid");
+      saveState(); close(); renderScreen(true);
+    };
+  }
+}
+
+/* Bug #5 fixed: Tab / focusin unblurs the focused item in Focus Mode */
+function setFocusActive(ex, qid, qs) {
+  activeQ[ex] = qid;
+  for (var j = 0; j < qs.length; j++) {
+    if (qs[j].getAttribute("data-qid") === qid) qs[j].classList.add("q-active");
+    else qs[j].classList.remove("q-active");
+  }
+}
+
+function wire(p) {
+  var qs = document.querySelectorAll("#scope-" + p.ex + " .q");
+  if (p.focusMode) {
+    for (var i = 0; i < qs.length; i++) {
+      qs[i].onclick = function() {
+        setFocusActive(p.ex, this.getAttribute("data-qid"), qs);
+      };
+      qs[i].addEventListener("focusin", function() {
+        setFocusActive(p.ex, this.getAttribute("data-qid"), qs);
+      });
+    }
+  }
+
+  var radios = document.querySelectorAll('input[type="radio"][data-key]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].onchange = function() {
+      if (!testOn()) return;
+      var k = this.getAttribute("data-key");
+      S.ans[k] = this.value;
+      saveState();
+      var lbls = document.querySelectorAll('input[name="r_' + k + '"]');
+      for (var z = 0; z < lbls.length; z++) {
+        if (lbls[z].parentNode) {
+          if (lbls[z].checked) lbls[z].parentNode.classList.add("sel");
+          else lbls[z].parentNode.classList.remove("sel");
+        }
+      }
+    };
+  }
+
+  var gaps = document.querySelectorAll(".gap-btn[data-gap]");
+  for (var g = 0; g < gaps.length; g++) {
+    gaps[g].onclick = function() {
+      picker(p, this.getAttribute("data-gap"));
+    };
+  }
+
+  var lastLen = {};
+  var inputs = document.querySelectorAll(".inl[data-key], .ta[data-key]");
+  for (var inp = 0; inp < inputs.length; inp++) {
+    var el = inputs[inp];
+    lastLen[el.getAttribute("data-key")] = (el.value || "").length;
+    el.oninput = function(e) {
+      if (!testOn()) return;
+      var k = this.getAttribute("data-key");
+      var v = this.value || "";
+      var prev = lastLen[k] || 0;
+      lastLen[k] = v.length;
+      if (!PRIMARY_TOUCH && e && !e.isComposing && e.inputType !== "historyUndo" && e.inputType !== "historyRedo") {
+        if (v.length - prev >= 8) {
+          pushEv("burstLog", "burstN", { t: hhmmss(Date.now()), k: k + ":+" + (v.length - prev) });
+        }
+      }
+      S.ans[k] = v;
+      saveState();
+      if (p.type === "writing") {
+        var wc = countWords(v);
+        var lo = p.fipiRange ? p.fipiRange[0] : p.count[0];
+        var hi = p.fipiRange ? p.fipiRange[1] : p.count[1];
+        var pill = document.getElementById("wc-" + k);
+        if (pill) {
+          pill.textContent = wc + " words";
+          pill.className = "wc-pill " + ((wc >= lo && wc <= hi) ? "ok" : ((wc > 0) ? "warn" : ""));
+        }
+      }
+    };
+  }
+
+  if (p.audio) wireAudio();
+}
+
+function updateTimer() {
+  if (!testOn()) return;
+  var leftMs = Math.max(0, (CONFIG.MINUTES * 60000) - (Date.now() - S.startedAt));
+  var el = document.getElementById("timer-el");
+  if (el) {
+    var ts = Math.ceil(leftMs / 1000);
+    var m = Math.floor(ts / 60);
+    var s = ts % 60;
+    el.textContent = pad2(m) + ":" + pad2(s);
+    el.className = "timer" + (leftMs <= 300000 ? " danger" : (leftMs <= 900000 ? " warn" : ""));
+  }
+  if (leftMs <= 0) {
+    submitAll(true);
+  }
+}
+
+function renderScreen(keepScroll) {
+  if (!testOn()) return;
+  var savedY = keepScroll ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
+  var app = document.getElementById("app");
+  var p = DATA[S.idx];
+  screenEnterAt = Date.now();
+  var isLast = (S.idx >= DATA.length - 1);
+
+  var h = '';
+  h += '<div class="topbar">';
+  h += '<div class="topbar-left">' + esc(CONFIG.TITLE) + '</div>';
+  h += '<div class="topbar-mid">Task ' + (S.idx + 1) + ' of ' + DATA.length + ' · ' + esc(S.surname + ' ' + S.firstName) + ' (' + esc(S.group) + ')</div>';
+  h += '<div class="timer" id="timer-el">--:--</div>';
+  h += '</div>';
+  h += partHTML(p);
+  h += '<div class="footbar"><div class="footbar-in">';
+  h += '<span class="prog-text">Forward-only · No going back</span>';
+  h += '<button type="button" class="btn" id="btn-next">' + (isLast ? 'Finish and submit' : 'Next exercise →') + '</button>';
+  h += '</div></div>';
+
+  app.innerHTML = h;
+  if (keepScroll) window.scrollTo(0, savedY);
+  else window.scrollTo(0, 0);
+  wire(p);
+  updateTimer();
+
+  document.getElementById("btn-next").onclick = function() {
+    goNext();
+  };
+}
+
+function goNext() {
+  if (!testOn()) return;
+  var p = DATA[S.idx];
+  var isLast = (S.idx >= DATA.length - 1);
+  var miss = blanksOn(p);
+  var playingWarn = !!(p.audio && audioPlayingNow);
+
+  var proceed = function() {
+    if (!testOn()) return;
+    stopAudioOnLeave();
+    recordScreenTime();
+    if (isLast) {
+      submitAll(false);
+    } else {
+      S.idx++;
+      saveState();
+      renderScreen(false);
+    }
+  };
+
+  if (miss > 0 || playingWarn) {
+    var msg = [];
+    if (playingWarn) msg.push("The audio recording is still playing.");
+    if (miss > 0) msg.push("You have <b>" + miss + "</b> blank item(s) in this task.");
+    msg.push("You cannot go back after leaving this screen.");
+
+    var v = document.createElement("div");
+    v.className = "veil";
+    var m = document.createElement("div");
+    m.className = "modal";
+    m.innerHTML = '<h3>' + (playingWarn ? 'Leave while audio is playing?' : 'Unanswered items') + '</h3>' +
+      '<p style="color:var(--ink-soft); font-size:14.5px; margin:0 0 14px">' + msg.join(" ") + '</p>' +
+      '<div class="modal-actions">' +
+      '<button type="button" class="btn sec" id="md-stay">Stay and finish</button>' +
+      '<button type="button" class="btn warn" id="md-go">' + (isLast ? 'Submit anyway' : 'Continue anyway') + '</button>' +
+      '</div>';
+    v.appendChild(m);
+    document.body.appendChild(v);
+    m.querySelector("#md-stay").onclick = function() { if (v.parentNode) v.parentNode.removeChild(v); };
+    m.querySelector("#md-go").onclick = function() {
+      if (v.parentNode) v.parentNode.removeChild(v);
+      proceed();
+    };
+  } else {
+    proceed();
+  }
+}
+
+/* ===== Submission & Recovery (Bug #1 fixed: locks exam & unlocks copy/blur on recovery) ===== */
+function makeBackupText(jsonStr, writingStr) {
+  return S.surname + " " + S.firstName + "\n" +
+    S.group + "\n" +
+    CONFIG.TEST_LABEL + "\n" +
+    jsonStr +
+    (writingStr ? ("\n\n--- WRITING 37 ---\n" + writingStr) : "");
+}
+
+function showSubmittedScreen() {
+  submitting = false;
+  if (S) {
+    S.pendingSubmit = null;
+    saveState();
+  }
+  lsSet(CONFIG.STORE_DONE, "1");
+  document.body.classList.remove("testing", "blurred");
+  var pv = document.getElementById("privacy-veil");
+  if (pv) pv.classList.remove("show");
+  var app = document.getElementById("app");
+  if (app) {
+    app.innerHTML = '<div class="card" style="text-align:center; padding:42px 24px">' +
+      '<div class="badge">Submitted</div>' +
+      '<h2>Thank you, ' + esc(S ? S.firstName : "") + '!</h2>' +
+      '<p class="sub">Your test has been received and sent for checking.<br>Ticket: <b>#' + esc(S ? S.sid : "") + '</b></p>' +
+      '</div>';
+  }
+}
+
+function showFailureScreen(jsonStr, writingStr, retryFn, customMsg) {
+  if (lsGet(CONFIG.STORE_DONE)) { showSubmittedScreen(); return; }
+  submitting = false;
+  document.body.classList.remove("testing", "blurred");
+  var pv = document.getElementById("privacy-veil");
+  if (pv) pv.classList.remove("show");
+
+  var app = document.getElementById("app");
+  var bTxt = makeBackupText(jsonStr, writingStr);
+  var msg = customMsg || "We could not confirm delivery to the server. Your answers are safely locked and saved in this browser.";
+  app.innerHTML = '<div class="card">' +
+    '<h2>Connection issue</h2>' +
+    '<div class="err-msg">' + esc(msg) + '</div>' +
+    '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px">' +
+    '<button type="button" class="btn" id="btn-retry">Try again</button>' +
+    '<button type="button" class="btn sec" id="btn-copy">Copy my answers</button>' +
+    '<button type="button" class="btn sec" id="btn-dl">Download Backup Answers (.txt)</button>' +
+    '</div>' +
+    '<textarea class="ta" id="backup-ta" readonly style="min-height:140px; font-size:13px !important">' + esc(bTxt) + '</textarea>' +
+    '</div>';
+
+  document.getElementById("btn-retry").onclick = retryFn;
+  document.getElementById("btn-copy").onclick = function() {
+    var ta = document.getElementById("backup-ta");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bTxt).then(function() { alert("Copied to clipboard!"); }, function() {
+        if (ta) { ta.focus(); ta.select(); }
+        alert("Select and copy the text below manually.");
+      });
+    } else {
+      if (ta) { ta.focus(); ta.select(); }
+      alert("Select and copy the text below manually.");
+    }
+  };
+  document.getElementById("btn-dl").onclick = function() {
+    try {
+      var blob = new Blob([bTxt], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "backup_" + (S.surname || "student") + "_" + S.sid + ".txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) {
+      alert("Download unavailable. Please use Copy my answers.");
+    }
+  };
+}
+
+function sendPendingSubmission(isAuto) {
+  if (!S || !S.pendingSubmit || submitting || lsGet(CONFIG.STORE_DONE)) return;
+  var ps = S.pendingSubmit;
+  var pairs = [
+    [CONFIG.ENTRY.firstName, S.firstName],
+    [CONFIG.ENTRY.surname, S.surname],
+    [CONFIG.ENTRY.group, S.group],
+    [CONFIG.ENTRY.testScore, "Ожидает проверки"],
+    [CONFIG.ENTRY.testErrors, ps.jsonStr],
+    [CONFIG.ENTRY.integrity, ps.intStr],
+    [CONFIG.ENTRY.writing37, ps.w37]
+  ];
+
+  var doSend = function() {
+    if (lsGet(CONFIG.STORE_DONE)) { showSubmittedScreen(); return; }
+    submitting = true;
+    var mySeq = ++submitSeq;
+    var jitter = CONFIG.JITTER_MIN_MS + Math.floor(Math.random() * (CONFIG.JITTER_MAX_MS - CONFIG.JITTER_MIN_MS + 1));
+    var app = document.getElementById("app");
+    app.innerHTML = '<div class="card" style="text-align:center; padding:42px 24px">' +
+      '<h2>Syncing answers with server, please wait…</h2>' +
+      '<p class="sub">' + (isAuto ? "Time is up! " : "") + 'Do not close or reload this page until confirmation appears.</p>' +
+      '</div>';
+
+    var failedThisRun = false;
+    var guard = null;
+
+    /* Late success from any attempt always confirms delivery and updates UI */
+    var onConfirmed = function() {
+      if (guard) { clearTimeout(guard); guard = null; }
+      if (lsGet(CONFIG.STORE_DONE)) return;
+      showSubmittedScreen();
+    };
+
+    var onFailed = function() {
+      if (guard) { clearTimeout(guard); guard = null; }
+      if (failedThisRun || mySeq !== submitSeq || lsGet(CONFIG.STORE_DONE)) return;
+      failedThisRun = true;
+      showFailureScreen(ps.jsonStr, ps.w37, doSend);
+    };
+
+    setTimeout(function() {
+      if (mySeq !== submitSeq || lsGet(CONFIG.STORE_DONE)) return;
+      if (S && S.pendingSubmit) {
+        S.pendingSubmit.dispatched = true;
+        saveState();
+      }
+      guard = setTimeout(onFailed, 28000);
+      deliver(pairs, "gfsink").then(onConfirmed, onFailed);
+    }, jitter);
+  };
+  doSend();
+}
+
+function submitAll(isAuto) {
+  if (submitting || lsGet(CONFIG.STORE_DONE)) return;
+  closeModals();
+  stopAudioOnLeave();
+  closeOpenDevInterval();
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  if (!S.finishedAt) S.finishedAt = Date.now();
+  recordScreenTime();
+
+  var cmin = S.startedAt ? Math.max(0, Math.round((S.finishedAt - S.startedAt) / 60000)) : 0;
+  var jsonStr = JSON.stringify({
+    zkv: 1,
+    sid: S.sid,
+    test: CONFIG.TEST_LABEL,
+    cmin: cmin,
+    ans: collectRawAnswers()
+  });
+  var w37 = getWriting37Text();
+  var intStr = buildIntegrityReport();
+
+  /* Lock exam immediately so recovery screen allows copy/app-switching and reload won't reopen questions */
+  S.finished = true;
+  S.pendingSubmit = { jsonStr: jsonStr, w37: w37, intStr: intStr, dispatched: false };
+  saveState();
+  document.body.classList.remove("testing", "blurred");
+  var pv = document.getElementById("privacy-veil");
+  if (pv) pv.classList.remove("show");
+
+  sendPendingSubmission(isAuto);
+}
+
+/* ===== Start Screen & Boot ===== */
+function renderStart() {
+  var app = document.getElementById("app");
+  app.innerHTML = '<div class="card" style="max-width:580px; margin:24px auto">' +
+    '<div class="badge">' + esc(CONFIG.SUB) + '</div>' +
+    '<h1>' + esc(CONFIG.TITLE) + '</h1>' +
+    '<ul class="rules">' +
+    '<li>Timer: <b>85 minutes</b>. The test submits automatically when time expires.</li>' +
+    '<li>Forward-only navigation: you cannot return to previous tasks.</li>' +
+    '<li>Do not switch tabs, copy, paste, or open developer tools.</li>' +
+    '</ul>' +
+    '<div id="start-err"></div>' +
+    '<div class="field"><label for="f-name">First name</label><input id="f-name" type="text" placeholder="Ivan" autocomplete="off"></div>' +
+    '<div class="field"><label for="f-sur">Surname</label><input id="f-sur" type="text" placeholder="Petrov" autocomplete="off"></div>' +
+    '<div class="field"><label for="f-grp">Group / Class</label><input id="f-grp" type="text" placeholder="10A" autocomplete="off"></div>' +
+    '<button type="button" class="btn" id="btn-start" style="width:100%">Start the test</button>' +
+    '</div>';
+
+  document.getElementById("btn-start").onclick = function() {
+    var fn = (document.getElementById("f-name").value || "").replace(/^\s+|\s+$/g, "");
+    var sn = (document.getElementById("f-sur").value || "").replace(/^\s+|\s+$/g, "");
+    var gr = (document.getElementById("f-grp").value || "").replace(/^\s+|\s+$/g, "");
+    var err = document.getElementById("start-err");
+    if (!fn || !sn || !gr) {
+      err.innerHTML = '<div class="err-msg">Please enter your first name, surname, and group.</div>';
+      return;
+    }
+    S = defaultState();
+    S.firstName = fn;
+    S.surname = sn;
+    S.group = gr;
+    S.startedAt = Date.now();
+    initOrders();
+    saveState();
+    document.body.classList.add("testing");
+    applyWatermark();
+    sendStartBeacon();
+    timerId = setInterval(updateTimer, 1000);
+    renderScreen(false);
+  };
+}
+
+function boot() {
+  wireAntiCheat();
+  if (lsGet(CONFIG.STORE_DONE)) {
+    document.getElementById("app").innerHTML = '<div class="card" style="text-align:center; padding:42px 24px; max-width:520px; margin:32px auto">' +
+      '<h2>Test already completed</h2>' +
+      '<p class="sub">You have already submitted this test from this browser.</p>' +
+      '</div>';
+    return;
+  }
+  var raw = lsGet(CONFIG.STORE_PROG);
+  if (raw) {
+    try {
+      S = JSON.parse(raw);
+      if (S && S.finished && S.pendingSubmit) {
+        /* Reloaded during Syncing: if network dispatch had not started yet (still in jitter), auto-resume cleanly */
+        if (!S.pendingSubmit.dispatched) {
+          sendPendingSubmission(false);
+        } else {
+          showFailureScreen(
+            S.pendingSubmit.jsonStr,
+            S.pendingSubmit.w37,
+            function() { sendPendingSubmission(false); },
+            "The page was reloaded while syncing. Your submission may already have been delivered. You can save a backup below or click Try again to resend (duplicate deliveries with the same Ticket ID are merged automatically)."
+          );
+        }
+        return;
+      }
+      if (S && S.startedAt && !S.finished) {
+        if (S.devLog && S.devLog.length > 0 && S.devLog[S.devLog.length - 1].d === 0 && S.devLog[S.devLog.length - 1].last) {
+          S.devLog[S.devLog.length - 1].d = Math.max(1000, Date.now() - S.devLog[S.devLog.length - 1].last);
+        }
+        S.reloads = (S.reloads || 0) + 1;
+        if (!S.reloadLog) S.reloadLog = [];
+        if (S.reloadLog.length < CONFIG.EVENT_MAX) S.reloadLog.push({ t: hhmmss(Date.now()) });
+        saveState();
+        document.body.classList.add("testing");
+        applyWatermark();
+        if (!S.beaconSent) sendStartBeacon();
+        timerId = setInterval(updateTimer, 1000);
+        renderScreen(false);
+        return;
+      }
+    } catch (e) {}
+  }
+  renderStart();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
