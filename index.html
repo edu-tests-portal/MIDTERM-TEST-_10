@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="google" content="notranslate">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, nosnippet">
 <title>MIDTERM TEST_10</title>
 <style>
 :root {
@@ -112,6 +112,7 @@ body.testing.blurred .veil {
   margin-bottom: 10px;
 }
 .badge.manual { background: var(--warn-soft); color: var(--warn); }
+.badge.danger { background: var(--danger-soft); color: var(--danger); }
 h1 { margin: 0 0 6px; font-size: 26px; color: var(--ink); }
 h2 { margin: 0 0 8px; font-size: 20px; color: var(--ink); }
 h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
@@ -662,7 +663,7 @@ var DATA = [
   }
 ];
 
-/* ===== Environment & Anti-Cheat Detection ===== */
+/* ===== Environment, In-App Browser Blocker & Anti-Cheat Detection ===== */
 var PRIMARY_TOUCH = !!(window.matchMedia &&
   window.matchMedia("(pointer: coarse)").matches &&
   !window.matchMedia("(pointer: fine)").matches);
@@ -671,6 +672,67 @@ var BASE_DPR = window.devicePixelRatio || 1;
 function isIPadOS() {
   var ua = navigator.userAgent || "";
   return /iPad/.test(ua) || (/Macintosh|Mac OS X/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function isIOSDevice() {
+  var ua = navigator.userAgent || "";
+  return isIPadOS() || /iPhone|iPod/.test(ua);
+}
+
+function detectBlockedBrowser() {
+  var ua = navigator.userAgent || "";
+  if (/\bGSA\//i.test(ua)) return "the Google app";
+  if (/Telegram/i.test(ua)) return "Telegram’s in-app browser";
+  if (/WhatsApp/i.test(ua)) return "WhatsApp’s in-app browser";
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return "Facebook’s in-app browser";
+  if (/Instagram/i.test(ua)) return "Instagram’s in-app browser";
+  if (/Line\/|MicroMessenger|VKAndroidApp|VKiOSApp/i.test(ua)) return "an in-app browser";
+  return "";
+}
+
+function renderBlockedBrowser(appName) {
+  var targetBrowser = isIOSDevice() ? "Safari" : "Chrome, Safari, or Edge";
+  var url = window.location.href || "";
+  document.getElementById("app").innerHTML =
+    '<div class="card" style="max-width:560px; margin:32px auto">' +
+      '<div class="badge danger">Browser not supported</div>' +
+      '<h2>Please open this test in ' + esc(targetBrowser) + '</h2>' +
+      '<div class="err-msg">You opened this test inside <strong>' + esc(appName) + '</strong>. In-app browsers are blocked for this exam.</div>' +
+      '<ol class="rules" style="color:var(--ink); padding-left:20px">' +
+        '<li>Tap <strong>Copy test link</strong> below.</li>' +
+        '<li>Open <strong>' + esc(targetBrowser) + '</strong> directly on your device.</li>' +
+        '<li>Paste the link into the address bar and start the test there.</li>' +
+      '</ol>' +
+      '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px">' +
+        '<button type="button" class="btn" id="btn-copy-url">Copy test link</button>' +
+        '<span id="copy-url-msg" style="font-size:13.5px; font-weight:600; color:var(--accent-dark)"></span>' +
+      '</div>' +
+      '<input type="text" id="blocked-url" readonly value="' + esc(url) + '" style="width:100%; padding:10px 12px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface2); font-size:14px !important">' +
+    '</div>';
+
+  var btn = document.getElementById("btn-copy-url");
+  var inp = document.getElementById("blocked-url");
+  var msg = document.getElementById("copy-url-msg");
+  if (btn) {
+    btn.onclick = function() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          if (msg) msg.textContent = "Link copied! Now paste it into " + targetBrowser + ".";
+        }, function() {
+          if (inp) { inp.focus(); inp.select(); }
+          if (msg) msg.textContent = "Link selected — copy it manually.";
+        });
+      } else {
+        if (inp) { inp.focus(); inp.select(); }
+        try {
+          document.execCommand("copy");
+          if (msg) msg.textContent = "Link copied! Now paste it into " + targetBrowser + ".";
+        } catch (e) {
+          if (msg) msg.textContent = "Link selected — copy it manually.";
+        }
+      }
+    };
+  }
 }
 
 function deviceLabel() {
@@ -890,7 +952,7 @@ function hideVeil() {
   }
 }
 
-/* ===== Anti-Cheat Listeners (Bug #3 fixed: browser zoom scaling) ===== */
+/* ===== Anti-Cheat Listeners (browser zoom scaling) ===== */
 function isDockedDevTools() {
   if (PRIMARY_TOUCH) return false;
   var dpr = window.devicePixelRatio || 1;
@@ -901,13 +963,11 @@ function isDockedDevTools() {
   var ih = window.innerHeight || 0;
   if (!ow || !iw) return false;
 
-  /* Adjust inner dimensions for live browser zoom relative to initial BASE_DPR */
   var effW = Math.round(iw * liveZoom);
   var effH = Math.round(ih * liveZoom);
   var dw = ow - effW;
   var dh = oh - effH;
 
-  /* Guard pre-existing browser zoom on page open (dpr > 1 where iw*dpr matches ow) */
   if (Math.abs(liveZoom - 1) < 0.03 && dpr > 1.05) {
     var scales = [1.1, 1.25, 1.33, 1.5, 1.75, 2.0];
     var nearStd = false;
@@ -1420,7 +1480,7 @@ function blanksOn(p) {
   return miss;
 }
 
-/* ===== Audio Player (Bug #2 fixed: blocks media-key pause, falls back to Resume only on iOS/hidden/reject) ===== */
+/* ===== Audio Player ===== */
 function stopAudioOnLeave() {
   if (audioEl) {
     try {
@@ -1718,7 +1778,6 @@ function partHTML(p) {
   return h;
 }
 
-/* Bug #4 fixed: preserve Task 2 elapsed time and scroll position when choosing a phrase */
 function picker(p, gapKey) {
   if (!testOn()) return;
   var bOrd = S.orders["box_" + p.ex];
@@ -1761,7 +1820,6 @@ function picker(p, gapKey) {
   }
 }
 
-/* Bug #5 fixed: Tab / focusin unblurs the focused item in Focus Mode */
 function setFocusActive(ex, qid, qs) {
   activeQ[ex] = qid;
   for (var j = 0; j < qs.length; j++) {
@@ -1951,7 +2009,7 @@ function goNext() {
   }
 }
 
-/* ===== Submission & Recovery (Bug #1 fixed: locks exam & unlocks copy/blur on recovery) ===== */
+/* ===== Submission & Recovery ===== */
 function makeBackupText(jsonStr, writingStr) {
   return S.surname + " " + S.firstName + "\n" +
     S.group + "\n" +
@@ -2056,7 +2114,6 @@ function sendPendingSubmission(isAuto) {
     var failedThisRun = false;
     var guard = null;
 
-    /* Late success from any attempt always confirms delivery and updates UI */
     var onConfirmed = function() {
       if (guard) { clearTimeout(guard); guard = null; }
       if (lsGet(CONFIG.STORE_DONE)) return;
@@ -2103,7 +2160,6 @@ function submitAll(isAuto) {
   var w37 = getWriting37Text();
   var intStr = buildIntegrityReport();
 
-  /* Lock exam immediately so recovery screen allows copy/app-switching and reload won't reopen questions */
   S.finished = true;
   S.pendingSubmit = { jsonStr: jsonStr, w37: w37, intStr: intStr, dispatched: false };
   saveState();
@@ -2158,6 +2214,11 @@ function renderStart() {
 }
 
 function boot() {
+  var blockedApp = detectBlockedBrowser();
+  if (blockedApp) {
+    renderBlockedBrowser(blockedApp);
+    return;
+  }
   wireAntiCheat();
   if (lsGet(CONFIG.STORE_DONE)) {
     document.getElementById("app").innerHTML = '<div class="card" style="text-align:center; padding:42px 24px; max-width:520px; margin:32px auto">' +
@@ -2171,7 +2232,6 @@ function boot() {
     try {
       S = JSON.parse(raw);
       if (S && S.finished && S.pendingSubmit) {
-        /* Reloaded during Syncing: if network dispatch had not started yet (still in jitter), auto-resume cleanly */
         if (!S.pendingSubmit.dispatched) {
           sendPendingSubmission(false);
         } else {
