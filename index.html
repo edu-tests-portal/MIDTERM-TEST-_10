@@ -162,8 +162,20 @@ h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
 .rules li { margin-bottom: 5px; }
 
 /* Focus Mode */
+.focus-hint {
+  background: var(--warn-soft);
+  border: 1.5px solid #d9a85b;
+  border-left: 4px solid var(--warn);
+  color: var(--warn);
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
 .focus-scope .q {
-  transition: filter .15s, opacity .15s;
+  position: relative;
+  transition: border-color .15s, box-shadow .15s;
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -171,12 +183,36 @@ h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
   background: #fff;
   cursor: pointer;
 }
-.focus-scope .q:not(.q-active) {
-  filter: blur(4.5px);
-  opacity: .72;
+.focus-scope .q .q-inner {
+  transition: filter .15s, opacity .15s;
 }
-.focus-scope .q:not(.q-active) .opts {
+.focus-scope .q:not(.q-active) .q-inner {
+  filter: blur(4.5px);
+  opacity: .68;
   pointer-events: none;
+}
+.focus-scope .q .q-tap-pill {
+  display: none;
+}
+.focus-scope .q:not(.q-active) .q-tap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: rgba(255, 255, 255, .95);
+  border: 1.5px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(47, 42, 33, .10);
+  pointer-events: none;
+  white-space: nowrap;
 }
 .focus-scope .q.q-active {
   border-color: var(--accent);
@@ -1541,6 +1577,10 @@ function partHTML(p) {
     h += '</div>';
   }
 
+  if (p.focusMode) {
+    h += '<div class="focus-hint"><strong>Focus mode: tap or click the next blurred question below to reveal it. Press “Next exercise →” only after answering all questions in this task.</strong></div>';
+  }
+
   var scopeCls = p.focusMode ? 'focus-scope' : '';
   h += '<div class="' + scopeCls + '" id="scope-' + p.ex + '">';
 
@@ -1557,6 +1597,8 @@ function partHTML(p) {
       var cur = S.ans[key] || "";
       var isAct = (!p.focusMode || key === actId);
       h += '<div class="q' + (isAct ? ' q-active' : '') + '" data-qid="' + key + '">';
+      if (p.focusMode) h += '<div class="q-tap-pill">Question ' + it.n + ' · Tap to reveal</div>';
+      h += '<div class="q-inner">';
       h += '<div class="q-stem">' + it.n + '. ' + esc(it.q) + '</div>';
       h += '<div class="opts">';
       var oOrd = S.orders["opt_" + key];
@@ -1572,7 +1614,7 @@ function partHTML(p) {
         h += '<span><b>' + letter + ')</b> ' + esc(op.t) + '</span>';
         h += '</label>';
       }
-      h += '</div></div>';
+      h += '</div></div></div>';
     }
   } else if (p.type === "chips") {
     h += '<div class="bank-box">';
@@ -1619,8 +1661,10 @@ function partHTML(p) {
       var lisAct = (!p.focusMode || lkey === lAct);
       var lineHtml = esc(lit.t).replace(/\{\{\}\}/g, '<input type="text" class="inl" data-key="' + lkey + '" value="' + esc(lval) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">');
       h += '<div class="q' + (lisAct ? ' q-active' : '') + '" data-qid="' + lkey + '">';
+      if (p.focusMode) h += '<div class="q-tap-pill">Item ' + lit.n + ' · Tap to reveal</div>';
+      h += '<div class="q-inner">';
       h += '<div><b>' + lit.n + '.</b> ' + lineHtml + (lit.cue ? ' <span class="cue">' + esc(lit.cue) + '</span>' : '') + '</div>';
-      h += '</div>';
+      h += '</div></div>';
     }
   } else if (p.type === "cloze") {
     h += '<div class="passage">';
@@ -1647,9 +1691,11 @@ function partHTML(p) {
       var tisAct = (!p.focusMode || tkey === tAct);
       var tHtml = esc(tit.t).replace(/\{\{\}\}/g, '<input type="text" class="inl wide" data-key="' + tkey + '" value="' + esc(tval) + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-enable-grammarly="false" data-lt-active="false">');
       h += '<div class="q' + (tisAct ? ' q-active' : '') + '" data-qid="' + tkey + '">';
+      if (p.focusMode) h += '<div class="q-tap-pill">Item ' + tit.n + ' · Tap to reveal</div>';
+      h += '<div class="q-inner">';
       h += '<div style="margin-bottom:4px"><b>' + tit.n + '.</b> ' + esc(tit.p) + ' <span class="cue">' + esc(tit.kw) + '</span></div>';
       h += '<div>' + tHtml + '</div>';
-      h += '</div>';
+      h += '</div></div>';
     }
   } else if (p.type === "writing") {
     var wkey = p.ex + ".1";
@@ -1724,6 +1770,18 @@ function setFocusActive(ex, qid, qs) {
   }
 }
 
+function updateFootProgress(p) {
+  var el = document.getElementById("prog-text");
+  if (!el || !p) return;
+  if (p.type === "writing") {
+    el.textContent = "Forward-only · No going back";
+    return;
+  }
+  var total = partItems(p).length;
+  var done = Math.max(0, total - blanksOn(p));
+  el.innerHTML = "<strong>Answered: " + done + " / " + total + "</strong> · Forward-only (no going back)";
+}
+
 function wire(p) {
   var qs = document.querySelectorAll("#scope-" + p.ex + " .q");
   if (p.focusMode) {
@@ -1744,6 +1802,7 @@ function wire(p) {
       var k = this.getAttribute("data-key");
       S.ans[k] = this.value;
       saveState();
+      updateFootProgress(p);
       var lbls = document.querySelectorAll('input[name="r_' + k + '"]');
       for (var z = 0; z < lbls.length; z++) {
         if (lbls[z].parentNode) {
@@ -1779,6 +1838,7 @@ function wire(p) {
       }
       S.ans[k] = v;
       saveState();
+      updateFootProgress(p);
       if (p.type === "writing") {
         var wc = countWords(v);
         var lo = p.fipiRange ? p.fipiRange[0] : p.count[0];
@@ -1827,7 +1887,7 @@ function renderScreen(keepScroll) {
   h += '</div>';
   h += partHTML(p);
   h += '<div class="footbar"><div class="footbar-in">';
-  h += '<span class="prog-text">Forward-only · No going back</span>';
+  h += '<span class="prog-text" id="prog-text">Forward-only · No going back</span>';
   h += '<button type="button" class="btn" id="btn-next">' + (isLast ? 'Finish and submit' : 'Next exercise →') + '</button>';
   h += '</div></div>';
 
@@ -1835,6 +1895,7 @@ function renderScreen(keepScroll) {
   if (keepScroll) window.scrollTo(0, savedY);
   else window.scrollTo(0, 0);
   wire(p);
+  updateFootProgress(p);
   updateTimer();
 
   document.getElementById("btn-next").onclick = function() {
@@ -2062,6 +2123,7 @@ function renderStart() {
     '<ul class="rules">' +
     '<li>Timer: <b>85 minutes</b>. The test submits automatically when time expires.</li>' +
     '<li>Forward-only navigation: you cannot return to previous tasks.</li>' +
+    '<li style="color:var(--ink)"><strong>Focus mode: in some tasks, only one question is shown clearly at a time. Tap or click the next blurred question below to reveal it — press “Next exercise →” only when all questions on the screen are answered.</strong></li>' +
     '<li>Do not switch tabs, copy, paste, or open developer tools.</li>' +
     '</ul>' +
     '<div id="start-err"></div>' +
